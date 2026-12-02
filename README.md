@@ -3,7 +3,7 @@
 **Proyecto de automatización de procesos con n8n**
 
 **Autora:** Gabriela Rendón Basabe  
-**Workflow:** `checkpoint4\_gabriela\_rendon.json`  
+**Workflow:** `checkpoint4_gabriela_rendon.json`  
 **Plataforma:** n8n
 
 ## Descripción
@@ -81,7 +81,7 @@ flowchart TD
 |IF anti auto-reply inmediatamente después del trigger|`Gmail Trigger` conecta directamente con `If no-reply?`. Las condiciones se combinan con OR, no distinguen mayúsculas y minúsculas y detectan `Auto-reply`, `Out of office`, `Undeliverable`, `no-reply` y `no-reply@`. La rama TRUE termina en `Descartamos email`; la rama FALSE continúa a `Input`.|Cumple|
 |Look up antes de Create en el CRM|`Buscar contacto Hubspot` consulta por email con límite de un resultado. `¿Existe usuario?` verifica si se devolvió un `id`; solo la rama FALSE ejecuta `Crear/Actualizar contacto Hubspot`.|Cumple|
 |Create Draft con revisión humana|`Crear correo borrador` utiliza el recurso `Draft` y la operación `Create`. El workflow crea el mensaje en borradores y no ejecuta una operación de envío automático.|Cumple|
-|Limpieza del payload antes del canal|`Set - Limpiar payload Slack.` conserva únicamente `user\\\\\\\_email`, `subject`, `consulta\\\\\\\_usuario`, `respuesta`, `worker` y `status` antes de `Enviar notificación Slack`.|Cumple|
+|Limpieza del payload antes del canal|`Set - Limpiar payload Slack.` conserva únicamente `user_email`, `subject`, `consulta_usuario`, `respuesta`, `worker` y `status` antes de `Enviar notificación Slack`.|Cumple|
 
 ## Integraciones
 
@@ -110,7 +110,7 @@ Si se modifica un permiso, se debe reconectar la credencial y repetir las prueba
 ```text
 .
 ├── README.md
-├── `checkpoint4\_gabriela\_rendon.json`
+├── `checkpoint4_gabriela_rendon.json`
 └── docs/
     ├── credentials-oauth2.png
     └── credentials-oauth2.docx
@@ -153,7 +153,7 @@ Las evidencias se conservan en dos archivos complementarios:
 
 1. Descargar o clonar este repositorio.
 2. En n8n, seleccionar **Import from File**.
-3. Importar `checkpoint4\_gabriela\_rendon.json`.
+3. Importar `checkpoint4_gabriela_rendon.json`.
 4. Crear o seleccionar las credenciales correspondientes para:
 
    * Gmail OAuth2.
