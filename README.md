@@ -44,37 +44,36 @@ La solución evita cuatro riesgos principales: bucles de respuestas automáticas
 
 ```mermaid
 flowchart TD
-    A\\\\\\\["Gmail Trigger"] --> B{"IF - ¿es auto-reply?"}
-    B -- "Sí" --> C\\\\\\\["Descartar correo"]
-    B -- "No" --> D\\\\\\\["Normalizar entrada"]
-    D --> E\\\\\\\["Detectar spam con IA"]
+    A["Gmail Trigger"] --> B{"IF - ¿Es auto-reply?"}
+    B -->|Sí| C["Descartar correo"]
+    B -->|No| D["Normalizar entrada"]
+    D --> E["Detectar spam con IA"]
     E --> F{"¿Es spam?"}
-    F -- "Sí" --> C
-    F -- "No" --> G\\\\\\\["Memoria y contexto en Google Sheets"]
-    G --> H\\\\\\\["Resumen y datos clave con IA"]
-    H --> I\\\\\\\["Actualizar memoria"]
-    I --> J\\\\\\\["Router IA"]
+    F -->|Sí| C
+    F -->|No| G["Memoria y contexto en Google Sheets"]
+    G --> H["Resumen y datos clave con IA"]
+    H --> I["Actualizar memoria"]
+    I --> J["Router IA"]
     J --> K{"¿Requiere HITL?"}
-    K -- "Sí" --> L\\\\\\\["Preparar HITL / Unknown"]
-    K -- "No" --> M{"Switch por intención"}
-    M --> N\\\\\\\["Worker Billing"]
-    M --> O\\\\\\\["Worker Tech"]
-    M --> P\\\\\\\["Worker Sales"]
+    K -->|Sí| L["Preparar HITL / Unknown"]
+    K -->|No| M{"Switch por intención"}
+    M --> N["Worker Billing"]
+    M --> O["Worker Tech"]
+    M --> P["Worker Sales"]
     M --> L
-    N --> Q\\\\\\\["Preparar respuesta final"]
+    N --> Q["Preparar respuesta final"]
     O --> Q
     P --> Q
     L --> Q
-    Q --> R\\\\\\\["Consolidar memoria y guardar trazabilidad"]
-    R --> S\\\\\\\["Buscar contacto en HubSpot"]
-    S --> T{"¿Existe el contacto?"}
-    T -- "Sí" --> V\\\\\\\["Crear borrador en Gmail"]
-    T -- "No" --> U\\\\\\\["Crear o actualizar contacto"]
-    U --> V
-    V --> W\\\\\\\["Set - limpiar payload Slack"]
-    W --> X\\\\\\\["Enviar notificación Slack"]
+    Q --> R["Guardar memoria y logs"]
+    R --> S["Buscar contacto HubSpot"]
+    S --> T{"¿Existe usuario?"}
+    T -->|Sí| U["Crear borrador Gmail"]
+    T -->|No| V["Crear/Actualizar contacto HubSpot"]
+    V --> U
+    U --> W["Set - Limpiar payload Slack"]
+    W --> X["Enviar notificación Slack"]
 ```
-
 ## Controles evaluados por la consigna
 
 |Control|Implementación|Estado|
